@@ -1,26 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Hero } from "../components/Hero";
+import { Marquee } from "../components/Marquee";
+import { WorkGrid } from "../components/WorkGrid";
+import { AboutTeaser } from "../components/AboutTeaser";
+import { Testimonial } from "../components/Testimonial";
+import { CtaBlock } from "../components/CtaBlock";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Nova Bell — Independent UI/UX Designer" },
+      { name: "description", content: "Warm, joyful product design for startups and culture-makers. Selected work, kind words and a peek at the process." },
+      { property: "og:title", content: "Nova Bell — Independent UI/UX Designer" },
+      { property: "og:description", content: "Warm, joyful product design for startups and culture-makers." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
-
 function Index() {
-  return <PlaceholderIndex />;
+  return (
+    <>
+      <Hero />
+      <Marquee />
+      <WorkGrid />
+      <AboutTeaser />
+      <Testimonial />
+      <CtaBlock />
+    </>
+  );
 }
